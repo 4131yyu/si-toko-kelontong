@@ -1,277 +1,262 @@
-# si-toko-kelontong
+# Sistem Informasi Manajemen Toko Kelontong
 
-Aplikasi kasir dan manajemen toko berbasis CodeIgniter 3. Aplikasi ini digunakan untuk mengelola produk, kategori, user, transaksi penjualan, riwayat transaksi, laporan penjualan, dan export laporan ke PDF.
+![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3-EF4223?logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
+![License](https://img.shields.io/badge/License-Academic-blue)
 
-## Fitur
+Aplikasi kasir dan manajemen toko kelontong berbasis web yang dikembangkan menggunakan framework **CodeIgniter 3** dengan arsitektur **MVC**. Sistem ini mengotomatisasi dan menyederhanakan proses operasional toko kelontong, mulai dari manajemen produk dan stok, transaksi penjualan, hingga pembuatan laporan penjualan dalam format PDF.
 
-- Login berdasarkan role user.
-- Role `admin` untuk mengelola master data dan laporan.
-- Role `kasir` untuk memproses transaksi penjualan.
-- Manajemen kategori produk.
-- Manajemen produk, stok, harga beli, dan harga jual.
-- Transaksi kasir dengan perhitungan total belanja dan kembalian.
-- Pengurangan stok otomatis setelah transaksi berhasil.
-- Riwayat transaksi.
-- Dashboard ringkasan transaksi, omzet, produk, kategori, stok menipis, dan produk terlaris.
-- Laporan penjualan berdasarkan rentang tanggal.
-- Export laporan penjualan ke PDF menggunakan TCPDF.
+> Proyek UAS Mata Kuliah Pemrograman Web — Program Studi S1 Ilmu Komputer, Fakultas Teknik, Universitas Bumigora 2026.
+
+---
+
+## Daftar Isi
+
+- [Latar Belakang](#-latar-belakang)
+- [Fitur Sistem](#-fitur-sistem)
+- [Teknologi](#-teknologi)
+- [Struktur Proyek](#-struktur-proyek)
+- [Kebutuhan Sistem](#-kebutuhan-sistem)
+- [Instalasi](#-instalasi)
+- [Akun Uji Coba](#-akun-uji-coba)
+- [Alur Penggunaan](#-alur-penggunaan)
+- [Skema Database](#-skema-database)
+- [Anggota Tim](#-anggota-tim)
+
+---
+
+## Latar Belakang
+
+Toko kelontong merupakan salah satu jenis usaha yang paling umum di Indonesia, namun mayoritas masih dikelola secara manual. Permasalahan yang sering terjadi meliputi stok barang yang tidak terpantau, kesalahan hitung saat transaksi, serta tidak adanya laporan keuangan yang terstruktur.
+
+Sistem ini hadir sebagai solusi digitalisasi yang ringan dan langsung dapat digunakan, dengan dua peran pengguna:
+
+- **Admin / Pemilik Toko** — mengelola seluruh data dan melihat laporan bisnis.
+- **Kasir** — memproses transaksi penjualan secara cepat dan akurat.
+
+---
+
+## Fitur Sistem
+
+| ID Fitur | Fitur                                                                                | Role         |
+| -------- | ------------------------------------------------------------------------------------ | ------------ |
+| TK-01    | Login multi-role (Admin dan Kasir)                                                   | Admin, Kasir |
+| TK-02    | Dashboard statistik — total transaksi hari ini, omzet, stok menipis, produk terlaris | Admin, Kasir |
+| TK-03    | Manajemen Kategori Produk (CRUD)                                                     | Admin        |
+| TK-04    | Manajemen Produk & Stok Barang (CRUD)                                                | Admin        |
+| TK-05    | Transaksi Penjualan — pilih produk, hitung total & kembalian otomatis, update stok   | Kasir        |
+| TK-06    | Riwayat Transaksi & Detail Struk                                                     | Admin, Kasir |
+| TK-07    | Laporan Penjualan — filter tanggal, cetak/unduh PDF                                  | Admin        |
+| TK-08    | Manajemen User / Akun (CRUD, atur role)                                              | Admin        |
+| TK-09    | Logout dengan konfirmasi sesi                                                        | Admin, Kasir |
+
+---
 
 ## Teknologi
 
-- PHP
-- CodeIgniter 3
-- MySQL atau MariaDB
-- Bootstrap 5
-- jQuery 3.7.1
-- Composer
-- TCPDF
-- Apache/XAMPP untuk lingkungan lokal
+| Layer        | Teknologi                                                         |
+| ------------ | ----------------------------------------------------------------- |
+| Backend      | PHP 8.1+, CodeIgniter 3 (MVC)                                     |
+| Frontend     | HTML, CSS, Bootstrap 5, Bootstrap Icons, JavaScript, jQuery 3.7.1 |
+| Database     | MySQL / MariaDB                                                   |
+| PDF          | TCPDF (via Composer)                                              |
+| Server Lokal | Apache + XAMPP                                                    |
 
-## Struktur Project
+---
 
-```text
-application/
-  config/
-  controllers/
-  models/
-  views/
-assets/
-  css/
-  js/
-database/
-system/
-vendor/
-composer.json
-composer.lock
-index.php
-.htaccess
+## Struktur Proyek
+
 ```
+si-toko-kelontong/
+├── application/
+│   ├── config/          # Konfigurasi CI3 (database, routes, dll)
+│   ├── controllers/     # Auth, Dashboard, Kategori, Produk, Transaksi, Laporan, User
+│   ├── models/          # Model untuk setiap tabel database
+│   └── views/
+│       ├── templates/   # header.php, sidebar.php, footer.php
+│       ├── dashboard/
+│       ├── kategori/
+│       ├── produk/
+│       ├── transaksi/
+│       ├── laporan/
+│       └── user/
+├── assets/
+│   ├── css/             # Bootstrap 5, Bootstrap Icons, style.css
+│   └── js/              # Bootstrap bundle, jQuery, transaksi.js
+├── database/
+│   └── toko_kelontong.sql
+├── system/              # Core CodeIgniter 3
+├── vendor/              # TCPDF & dependency Composer
+├── composer.json
+├── composer.lock
+├── index.php
+└── .htaccess
+```
+
+---
 
 ## Kebutuhan Sistem
 
-- PHP 7.4 atau lebih baru.
-- MySQL/MariaDB.
-- Apache dengan `mod_rewrite` aktif.
-- Composer.
-- XAMPP direkomendasikan untuk penggunaan lokal.
+- PHP 7.4 atau lebih baru (direkomendasikan PHP 8.1+)
+- MySQL / MariaDB
+- Apache dengan `mod_rewrite` aktif
+- Composer
+- XAMPP (direkomendasikan untuk penggunaan lokal)
+
+---
 
 ## Instalasi
 
-1. Clone atau salin project ke folder web server.
+### 1. Clone Repositori
 
-   Contoh menggunakan XAMPP:
-
-   ```bash
-   C:\xampp\htdocs\nama-project
-   ```
-
-   2. Masuk ke root project.
-
-   ```bash
-   cd C:\xampp\htdocs\nama-project
-   ```
-
-   3. Install dependency Composer.
-
-   ```bash
-   composer install
-   ```
-
-   4. Import database.
-
-   Gunakan phpMyAdmin atau MySQL CLI untuk import:
-
-   ```text
-   database/toko_kelontong.sql
-   ```
-
-   Nama database yang digunakan:
-
-   ```text
-   toko_kelontong
-   ```
-
-   5. Sesuaikan konfigurasi database di:
-
-   ```text
-   application/config/database.php
-   ```
-
-   Contoh konfigurasi lokal XAMPP:
-
-   ```php
-   'hostname' => 'localhost',
-   'username' => 'root',
-   'password' => '',
-   'database' => 'toko_kelontong',
-   'dbdriver' => 'mysqli',
-   ```
-
-   6. Sesuaikan base URL di:
-
-   ```text
-   application/config/config.php
-   ```
-
-   Contoh:
-
-   ```php
-   $config['base_url'] = 'http://localhost/nama-project/';
-   $config['index_page'] = '';
-   $config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
-   ```
-
-   7. Pastikan `.htaccess` sesuai lokasi project.
-
-   Jika project berada di folder `nama-project`:
-
-   ```apache
-   RewriteBase /nama-project/
-   ```
-
-   Jika project berada langsung di root domain:
-
-   ```apache
-   RewriteBase /
-   ```
-
-   8. Jalankan Apache dan MySQL, lalu buka aplikasi melalui browser.
-
-   ```text
-   http://localhost/nama-project/
-   ```
-
-   ## Akun Default
-
-```text
-Admin
-Username: admin
-Password: admin123
-
-Kasir
-Username: kasir1
-Password: kasir123
+```bash
+git clone https://github.com/username/si-toko-kelontong.git
 ```
+
+Atau salin folder project ke direktori web server:
+
+```
+C:\xampp\htdocs\si-toko-kelontong\
+```
+
+### 2. Install Dependency Composer
+
+```bash
+cd si-toko-kelontong
+composer install
+```
+
+### 3. Import Database
+
+Buka **phpMyAdmin** atau gunakan MySQL CLI, lalu buat database baru dan import file SQL:
+
+```
+Nama database : toko_kelontong
+File SQL      : database/toko_kelontong.sql
+```
+
+### 4. Konfigurasi Database
+
+Edit file `application/config/database.php`:
+
+```php
+'hostname' => 'localhost',
+'username' => 'root',
+'password' => '',
+'database' => 'toko_kelontong',
+'dbdriver' => 'mysqli',
+```
+
+### 5. Konfigurasi Base URL
+
+Edit file `application/config/config.php`:
+
+```php
+$config['base_url']         = 'http://localhost/si-toko-kelontong/';
+$config['index_page']       = '';
+$config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
+```
+
+### 6. Konfigurasi `.htaccess`
+
+Pastikan nilai `RewriteBase` sesuai dengan nama folder project:
+
+```apache
+RewriteBase /si-toko-kelontong/
+```
+
+Jika project berada langsung di root domain:
+
+```apache
+RewriteBase /
+```
+
+### 7. Jalankan Aplikasi
+
+Aktifkan Apache dan MySQL di XAMPP, lalu buka browser:
+
+```
+http://localhost/si-toko-kelontong/
+```
+
+---
+
+## Akun Uji Coba
+
+| Role  | Username | Password   |
+| ----- | -------- | ---------- |
+| Admin | `admin`  | `admin123` |
+| Kasir | `kasir1` | `kasir123` |
+
+---
 
 ## Alur Penggunaan
 
-### Admin
+### Admin (Pemilik Toko)
 
-1. Login menggunakan akun admin.
-2. Buka dashboard untuk melihat ringkasan toko.
-3. Kelola kategori produk di menu `Kategori`.
-4. Kelola produk di menu `Produk`.
-5. Kelola user admin/kasir di menu `Manajemen User`.
-6. Lihat riwayat transaksi di menu `Riwayat Transaksi`.
-7. Buka `Laporan` untuk melihat penjualan berdasarkan tanggal.
-8. Klik export PDF untuk mencetak laporan penjualan.
+1. Login dengan akun admin.
+2. Buka **Dashboard** untuk melihat ringkasan transaksi, omzet, stok menipis, dan produk terlaris.
+3. Kelola data di menu **Kategori** dan **Produk** (tambah, edit, hapus).
+4. Kelola akun kasir di menu **Manajemen User**.
+5. Pantau transaksi di menu **Riwayat Transaksi**.
+6. Buka **Laporan**, filter berdasarkan tanggal, lalu cetak laporan ke PDF.
 
 ### Kasir
 
-1. Login menggunakan akun kasir.
-2. Buka menu `Transaksi`.
-3. Pilih produk.
-4. Masukkan jumlah item.
-5. Tambahkan item lain jika diperlukan.
-6. Masukkan nominal bayar.
-7. Klik `Proses Transaksi`.
-8. Sistem akan menyimpan transaksi, menyimpan detail transaksi, menghitung kembalian, dan mengurangi stok produk.
-9. Struk transaksi akan ditampilkan setelah transaksi berhasil.
+1. Login dengan akun kasir.
+2. Buka menu **Transaksi**.
+3. Pilih produk dan masukkan jumlah yang dibeli.
+4. Tambahkan produk lain jika diperlukan.
+5. Masukkan nominal pembayaran — sistem otomatis menghitung kembalian.
+6. Klik **Proses Transaksi**.
+7. Sistem menyimpan transaksi, mengurangi stok, dan menampilkan struk.
 
-## Alur Data Transaksi
+---
 
-Saat transaksi diproses, sistem melakukan beberapa proses:
+## Skema Database
 
-- Menyimpan data utama ke tabel `transaksi`.
-- Menyimpan item belanja ke tabel `detail_transaksi`.
-- Mengurangi stok produk di tabel `produk`.
-- Menampilkan struk transaksi.
-- Data transaksi muncul di riwayat dan laporan.
+Sistem menggunakan 5 tabel utama dengan relasi sebagai berikut:
 
-Jika transaksi hanya disusun di halaman kasir tetapi belum klik `Proses Transaksi`, data belum tersimpan ke database.
+| Tabel              | Deskripsi                                                 |
+| ------------------ | --------------------------------------------------------- |
+| `users`            | Data akun login (username, password MD5, role)            |
+| `kategori`         | Pengelompokan produk                                      |
+| `produk`           | Data barang (nama, stok, harga beli, harga jual)          |
+| `transaksi`        | Header transaksi (kode unik, total, bayar, kembalian)     |
+| `detail_transaksi` | Item per transaksi (produk, jumlah, harga saat transaksi) |
 
-## Tabel Database
+> **Catatan:** Kolom `harga_satuan` di tabel `detail_transaksi` menyimpan harga pada saat transaksi terjadi — bukan mengambil dari tabel produk secara langsung — sehingga riwayat transaksi tetap akurat meskipun harga produk berubah di kemudian hari.
 
-Project ini menggunakan tabel utama berikut:
+---
 
-```text
-users
-kategori
-produk
-transaksi
-detail_transaksi
-```
+## Anggota Tim
 
-Kolom penting:
+| Nama                              | NIM         | Peran                                  |
+| --------------------------------- | ----------- | -------------------------------------- |
+| Ni Putu Febriana Pradipta Ningrat | 24010110092 | Desain UI/UX                           |
+| Muhammad Abiyyu Salam             | 24010110085 | Front-End (Views & Template CI3)       |
+| M. Amru Ramadan                   | 24010110106 | Back-End (Controller, Model, Database) |
+| Ni Wayan Earlene Sartika Putri    | 24010110124 | Dokumentasi (SRS, README, User Manual) |
 
-```text
-users:
-id_user, username, password, nama_lengkap, role, created_at
+---
 
-kategori:
-id_kategori, nama_kategori, deskripsi
+## Catatan Tambahan
 
-produk:
-id_produk, id_kategori, nama_produk, stok, harga_beli, harga_jual
+### Export PDF
 
-transaksi:
-id_transaksi, id_user, kode_transaksi, total_harga, bayar, kembalian, tgl_transaksi
-
-detail_transaksi:
-id_detail, id_transaksi, id_produk, jumlah, harga_satuan, subtotal
-```
-
-## Catatan Penghapusan Transaksi
-
-Jika data transaksi dihapus langsung dari database:
-
-- Riwayat transaksi akan hilang.
-- Laporan penjualan berubah.
-- Dashboard omzet dan transaksi ikut berubah.
-- Detail transaksi bisa ikut terhapus jika relasi memakai `ON DELETE CASCADE`.
-- Stok produk tidak otomatis kembali.
-
-Untuk menjaga akurasi data, lebih aman menggunakan kolom status seperti:
-
-```text
-selesai
-dibatalkan
-```
-
-Dengan pendekatan ini, transaksi tidak langsung dihapus. Jika transaksi dibatalkan, sistem bisa mengembalikan stok produk dan laporan bisa mengabaikan transaksi batal.
-
-## Export PDF
-
-Export laporan penjualan menggunakan TCPDF.
-
-Dependency diinstall menggunakan Composer:
+Laporan penjualan menggunakan library **TCPDF** yang diinstall via Composer:
 
 ```bash
 composer require tecnickcom/tcpdf
 ```
+Jika Root Project memiliki composer.lock bisa langsung jalankan:
 
-Konfigurasi CodeIgniter:
-
-```php
-$config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
+```bash
+composer install --no-dev
 ```
 
-Setelah install, TCPDF berada di:
+### Asset Frontend
 
-```text
-vendor/tecnickcom/tcpdf/
-```
-
-## Asset Frontend
-
-Asset lokal yang digunakan:
-
-```text
-assets/css/bootstrap.min.css
-assets/css/style.css
-assets/js/bootstrap.bundle.min.js
-assets/js/jquery-3.7.1.min.js
-assets/js/transaksi.js
-```
-
-Jika menggunakan icon `bi bi-*`, tambahkan Bootstrap Icons. Bisa menggunakan CDN atau file lokal Bootstrap Icons.
+Semua asset (Bootstrap, jQuery, Bootstrap Icons) disimpan secara lokal di folder `assets/` sehingga sistem dapat berjalan tanpa koneksi internet.
