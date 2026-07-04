@@ -80,7 +80,7 @@ class Transaksi extends CI_Controller {
 
         // Simpan transaksi
         $kembalian = $bayar - $total;
-        $id_transaksi = $this->Transaksi->insert_transaksi([
+        $id_transaksi = $this->TransaksiModels->insert_transaksi([
             'id_user'        => $this->session->userdata('id_user'),
             'kode_transaksi' => $this->TransaksiModels->generate_kode(),
             'total_harga'    => $total,
