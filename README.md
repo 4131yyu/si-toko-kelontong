@@ -112,7 +112,7 @@ si-toko-kelontong/
 ### 1. Clone Repositori
 
 ```bash
-git clone https://github.com/username/si-toko-kelontong.git
+git clone https://github.com/4131yyu/si-toko-kelontong.git
 ```
 
 Atau salin folder project ke direktori web server:
