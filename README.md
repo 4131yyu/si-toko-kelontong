@@ -1,72 +1,91 @@
-# Sistem Informasi Manajemen Toko Kelontong
+<div align="center">
 
-![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?logo=php&logoColor=white)
-![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3-EF4223?logo=codeigniter&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white)
-![License](https://img.shields.io/badge/License-Academic-blue)
+# 🛒 Sistem Informasi Manajemen Toko Kelontong
 
-Aplikasi kasir dan manajemen toko kelontong berbasis web yang dikembangkan menggunakan framework **CodeIgniter 3** dengan arsitektur **MVC**. Sistem ini mengotomatisasi dan menyederhanakan proses operasional toko kelontong, mulai dari manajemen produk dan stok, transaksi penjualan, hingga pembuatan laporan penjualan dalam format PDF.
+### Kasir cepat, stok terpantau, laporan rapi. Semua dalam satu aplikasi.
 
-> Proyek UAS Mata Kuliah Pemrograman Web — Program Studi S1 Ilmu Komputer, Fakultas Teknik, Universitas Bumigora 2026.
+![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-3-EF4223?style=for-the-badge&logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-3.7.1-0769AD?style=for-the-badge&logo=jquery&logoColor=white)
+![License](https://img.shields.io/badge/License-Academic-blue?style=for-the-badge)
+
+</div>
 
 ---
 
-## Daftar Isi
+## 📖 Tentang Proyek
+
+Aplikasi **kasir dan manajemen toko kelontong berbasis web** yang dikembangkan dengan framework **CodeIgniter 3** dan arsitektur **MVC**. Sistem ini mengotomatisasi operasional toko, mulai dari **manajemen produk dan stok**, **transaksi penjualan**, hingga **laporan penjualan dalam format PDF**.
+
+> 🎓 Proyek UAS Mata Kuliah Pemrograman Web
+> Program Studi S1 Ilmu Komputer, Fakultas Teknik, Universitas Bumigora, 2026.
+
+---
+
+## 📑 Daftar Isi
 
 - [Latar Belakang](#-latar-belakang)
 - [Fitur Sistem](#-fitur-sistem)
-- [Teknologi](#-teknologi)
+- [Teknologi](#️-teknologi)
 - [Struktur Proyek](#-struktur-proyek)
 - [Kebutuhan Sistem](#-kebutuhan-sistem)
 - [Instalasi](#-instalasi)
 - [Akun Uji Coba](#-akun-uji-coba)
 - [Alur Penggunaan](#-alur-penggunaan)
-- [Skema Database](#-skema-database)
+- [Skema Database](#️-skema-database)
 - [Anggota Tim](#-anggota-tim)
+- [Catatan Tambahan](#-catatan-tambahan)
 
 ---
 
-## Latar Belakang
+## 💡 Latar Belakang
 
-Toko kelontong merupakan salah satu jenis usaha yang paling umum di Indonesia, namun mayoritas masih dikelola secara manual. Permasalahan yang sering terjadi meliputi stok barang yang tidak terpantau, kesalahan hitung saat transaksi, serta tidak adanya laporan keuangan yang terstruktur.
+Toko kelontong adalah salah satu usaha paling umum di Indonesia, namun sebagian besar masih dikelola secara manual. Masalah yang sering muncul:
 
-Sistem ini hadir sebagai solusi digitalisasi yang ringan dan langsung dapat digunakan, dengan dua peran pengguna:
+- 📦 Stok barang tidak terpantau
+- 🧮 Kesalahan hitung saat transaksi
+- 📉 Tidak ada laporan keuangan yang terstruktur
 
-- **Admin / Pemilik Toko** — mengelola seluruh data dan melihat laporan bisnis.
-- **Kasir** — memproses transaksi penjualan secara cepat dan akurat.
+Sistem ini hadir sebagai solusi digitalisasi yang **ringan dan langsung bisa dipakai**, dengan dua peran pengguna:
 
----
-
-## Fitur Sistem
-
-| ID Fitur | Fitur                                                                                | Role         |
-| -------- | ------------------------------------------------------------------------------------ | ------------ |
-| TK-01    | Login multi-role (Admin dan Kasir)                                                   | Admin, Kasir |
-| TK-02    | Dashboard statistik — total transaksi hari ini, omzet, stok menipis, produk terlaris | Admin, Kasir |
-| TK-03    | Manajemen Kategori Produk (CRUD)                                                     | Admin        |
-| TK-04    | Manajemen Produk & Stok Barang (CRUD)                                                | Admin        |
-| TK-05    | Transaksi Penjualan — pilih produk, hitung total & kembalian otomatis, update stok   | Kasir        |
-| TK-06    | Riwayat Transaksi & Detail Struk                                                     | Admin, Kasir |
-| TK-07    | Laporan Penjualan — filter tanggal, cetak/unduh PDF                                  | Admin        |
-| TK-08    | Manajemen User / Akun (CRUD, atur role)                                              | Admin        |
-| TK-09    | Logout dengan konfirmasi sesi                                                        | Admin, Kasir |
+| Peran | Tugas |
+|---|---|
+| 👑 **Admin / Pemilik Toko** | Mengelola seluruh data dan melihat laporan bisnis |
+| 🧾 **Kasir** | Memproses transaksi penjualan dengan cepat dan akurat |
 
 ---
 
-## Teknologi
+## ✨ Fitur Sistem
 
-| Layer        | Teknologi                                                         |
-| ------------ | ----------------------------------------------------------------- |
-| Backend      | PHP 8.1+, CodeIgniter 3 (MVC)                                     |
-| Frontend     | HTML, CSS, Bootstrap 5, Bootstrap Icons, JavaScript, jQuery 3.7.1 |
-| Database     | MySQL / MariaDB                                                   |
-| PDF          | TCPDF (via Composer)                                              |
-| Server Lokal | Apache + XAMPP                                                    |
+| ID | Fitur | Role |
+|---|---|---|
+| TK-01 | 🔐 Login multi-role (Admin dan Kasir) | Admin, Kasir |
+| TK-02 | 📊 Dashboard statistik: transaksi hari ini, omzet, stok menipis, produk terlaris | Admin, Kasir |
+| TK-03 | 🏷️ Manajemen Kategori Produk (CRUD) | Admin |
+| TK-04 | 📦 Manajemen Produk & Stok Barang (CRUD) | Admin |
+| TK-05 | 💰 Transaksi Penjualan: pilih produk, total & kembalian otomatis, stok ikut berkurang | Kasir |
+| TK-06 | 🧾 Riwayat Transaksi & Detail Struk | Admin, Kasir |
+| TK-07 | 📄 Laporan Penjualan: filter tanggal, cetak/unduh PDF | Admin |
+| TK-08 | 👥 Manajemen User / Akun (CRUD, atur role) | Admin |
+| TK-09 | 🚪 Logout dengan konfirmasi sesi | Admin, Kasir |
 
 ---
 
-## Struktur Proyek
+## 🛠️ Teknologi
+
+| Layer | Teknologi |
+|---|---|
+| **Backend** | PHP 8.1+, CodeIgniter 3 (MVC) |
+| **Frontend** | HTML, CSS, Bootstrap 5, Bootstrap Icons, JavaScript, jQuery 3.7.1 |
+| **Database** | MySQL / MariaDB |
+| **PDF** | TCPDF (via Composer) |
+| **Server Lokal** | Apache + XAMPP |
+
+---
+
+## 🗂️ Struktur Proyek
 
 ```
 si-toko-kelontong/
@@ -97,19 +116,19 @@ si-toko-kelontong/
 
 ---
 
-## Kebutuhan Sistem
+## 📋 Kebutuhan Sistem
 
-- PHP 7.4 atau lebih baru (direkomendasikan PHP 8.1+)
-- MySQL / MariaDB
-- Apache dengan `mod_rewrite` aktif
-- Composer
-- XAMPP (direkomendasikan untuk penggunaan lokal)
+- ✅ PHP 7.4 atau lebih baru (direkomendasikan PHP 8.1+)
+- ✅ MySQL / MariaDB
+- ✅ Apache dengan `mod_rewrite` aktif
+- ✅ Composer
+- ✅ XAMPP (direkomendasikan untuk penggunaan lokal)
 
 ---
 
-## Instalasi
+## 🚀 Instalasi
 
-### 1. Clone Repositori
+### 1️⃣ Clone Repositori
 
 ```bash
 git clone https://github.com/4131yyu/si-toko-kelontong.git
@@ -121,25 +140,25 @@ Atau salin folder project ke direktori web server:
 C:\xampp\htdocs\si-toko-kelontong\
 ```
 
-### 2. Install Dependency Composer
+### 2️⃣ Install Dependency Composer
 
 ```bash
 cd si-toko-kelontong
 composer install
 ```
 
-### 3. Import Database
+### 3️⃣ Import Database
 
-Buka **phpMyAdmin** atau gunakan MySQL CLI, lalu buat database baru dan import file SQL:
+Buka **phpMyAdmin** atau gunakan MySQL CLI, buat database baru, lalu import file SQL:
 
-```
-Nama database : toko_kelontong
-File SQL      : database/toko_kelontong.sql
-```
+| | |
+|---|---|
+| **Nama database** | `toko_kelontong` |
+| **File SQL** | `database/toko_kelontong.sql` |
 
-### 4. Konfigurasi Database
+### 4️⃣ Konfigurasi Database
 
-Edit file `application/config/database.php`:
+Edit `application/config/database.php`:
 
 ```php
 'hostname' => 'localhost',
@@ -149,19 +168,19 @@ Edit file `application/config/database.php`:
 'dbdriver' => 'mysqli',
 ```
 
-### 5. Konfigurasi Base URL
+### 5️⃣ Konfigurasi Base URL
 
-Edit file `application/config/config.php`:
+Edit `application/config/config.php`:
 
 ```php
-$config['base_url']         = 'http://localhost/si-toko-kelontong/';
-$config['index_page']       = '';
+$config['base_url']          = 'http://localhost/si-toko-kelontong/';
+$config['index_page']        = '';
 $config['composer_autoload'] = FCPATH . 'vendor/autoload.php';
 ```
 
-### 6. Konfigurasi `.htaccess`
+### 6️⃣ Konfigurasi `.htaccess`
 
-Pastikan nilai `RewriteBase` sesuai dengan nama folder project:
+Sesuaikan `RewriteBase` dengan nama folder project:
 
 ```apache
 RewriteBase /si-toko-kelontong/
@@ -173,9 +192,9 @@ Jika project berada langsung di root domain:
 RewriteBase /
 ```
 
-### 7. Jalankan Aplikasi
+### 7️⃣ Jalankan Aplikasi
 
-Aktifkan Apache dan MySQL di XAMPP, lalu buka browser:
+Aktifkan **Apache** dan **MySQL** di XAMPP, lalu buka browser:
 
 ```
 http://localhost/si-toko-kelontong/
@@ -183,80 +202,91 @@ http://localhost/si-toko-kelontong/
 
 ---
 
-## Akun Uji Coba
+## 🔑 Akun Uji Coba
 
-| Role  | Username | Password   |
-| ----- | -------- | ---------- |
-| Admin | `admin`  | `admin123` |
-| Kasir | `kasir1` | `kasir123` |
+| Role | Username | Password |
+|---|---|---|
+| 👑 Admin | `admin` | `admin123` |
+| 🧾 Kasir | `kasir1` | `kasir123` |
 
 ---
 
-## Alur Penggunaan
+## 🔄 Alur Penggunaan
 
-### Admin (Pemilik Toko)
+### 👑 Admin (Pemilik Toko)
 
 1. Login dengan akun admin.
 2. Buka **Dashboard** untuk melihat ringkasan transaksi, omzet, stok menipis, dan produk terlaris.
 3. Kelola data di menu **Kategori** dan **Produk** (tambah, edit, hapus).
 4. Kelola akun kasir di menu **Manajemen User**.
 5. Pantau transaksi di menu **Riwayat Transaksi**.
-6. Buka **Laporan**, filter berdasarkan tanggal, lalu cetak laporan ke PDF.
+6. Buka **Laporan**, filter berdasarkan tanggal, lalu cetak ke PDF.
 
-### Kasir
+### 🧾 Kasir
 
 1. Login dengan akun kasir.
 2. Buka menu **Transaksi**.
 3. Pilih produk dan masukkan jumlah yang dibeli.
 4. Tambahkan produk lain jika diperlukan.
-5. Masukkan nominal pembayaran — sistem otomatis menghitung kembalian.
+5. Masukkan nominal pembayaran. Sistem otomatis menghitung kembalian.
 6. Klik **Proses Transaksi**.
 7. Sistem menyimpan transaksi, mengurangi stok, dan menampilkan struk.
 
 ---
 
-## Skema Database
+## 🗄️ Skema Database
 
-Sistem menggunakan 5 tabel utama dengan relasi sebagai berikut:
+Sistem menggunakan **5 tabel utama**:
 
-| Tabel              | Deskripsi                                                 |
-| ------------------ | --------------------------------------------------------- |
-| `users`            | Data akun login (username, password MD5, role)            |
-| `kategori`         | Pengelompokan produk                                      |
-| `produk`           | Data barang (nama, stok, harga beli, harga jual)          |
-| `transaksi`        | Header transaksi (kode unik, total, bayar, kembalian)     |
+| Tabel | Deskripsi |
+|---|---|
+| `users` | Data akun login (username, password, role) |
+| `kategori` | Pengelompokan produk |
+| `produk` | Data barang (nama, stok, harga beli, harga jual) |
+| `transaksi` | Header transaksi (kode unik, total, bayar, kembalian) |
 | `detail_transaksi` | Item per transaksi (produk, jumlah, harga saat transaksi) |
 
-> **Catatan:** Kolom `harga_satuan` di tabel `detail_transaksi` menyimpan harga pada saat transaksi terjadi — bukan mengambil dari tabel produk secara langsung — sehingga riwayat transaksi tetap akurat meskipun harga produk berubah di kemudian hari.
+> 💡 **Catatan:** Kolom `harga_satuan` di `detail_transaksi` menyimpan harga **pada saat transaksi terjadi**, bukan mengambil dari tabel `produk` secara langsung. Dengan begitu, riwayat transaksi tetap akurat meskipun harga produk berubah di kemudian hari.
 
 ---
 
-## Anggota Tim
+## 👨‍💻 Anggota Tim
 
-| Nama                              | NIM         | Peran                                  |
-| --------------------------------- | ----------- | -------------------------------------- |
-| Ni Putu Febriana Pradipta Ningrat | 24010110092 | Desain UI/UX                           |
-| Muhammad Abiyyu Salam             | 24010110085 | Front-End (Views & Template CI3)       |
-| M. Amru Ramadan                   | 24010110106 | Back-End (Controller, Model, Database) |
-| Ni Wayan Earlene Sartika Putri    | 24010110124 | Dokumentasi (SRS, README, User Manual) |
+| Nama | NIM | Peran |
+|---|---|---|
+| Ni Putu Febriana Pradipta Ningrat | 24010110092 | 🎨 Desain UI/UX |
+| Muhammad Abiyyu Salam | 24010110085 | 🖥️ Front-End (Views & Template CI3) |
+| M. Amru Ramadan | 24010110106 | ⚙️ Back-End (Controller, Model, Database) |
+| Ni Wayan Earlene Sartika Putri | 24010110124 | 📝 Dokumentasi (SRS, README, User Manual) |
 
 ---
 
-## Catatan Tambahan
+## 📝 Catatan Tambahan
 
-### Export PDF
+### 📄 Export PDF
 
-Laporan penjualan menggunakan library **TCPDF** yang diinstall via Composer:
+Laporan penjualan memakai library **TCPDF** yang di-install via Composer:
 
 ```bash
 composer require tecnickcom/tcpdf
 ```
-Jika Root Project memiliki composer.lock bisa langsung jalankan:
+
+Jika root project sudah memiliki `composer.lock`, cukup jalankan:
 
 ```bash
 composer install --no-dev
 ```
 
-### Asset Frontend
+### 🌐 Asset Frontend
 
-Semua asset (Bootstrap, jQuery, Bootstrap Icons) disimpan secara lokal di folder `assets/` sehingga sistem dapat berjalan tanpa koneksi internet.
+Semua asset (Bootstrap, jQuery, Bootstrap Icons) disimpan **secara lokal** di folder `assets/`, sehingga sistem dapat berjalan **tanpa koneksi internet**.
+
+---
+
+<div align="center">
+
+Dibuat dengan ❤️ oleh tim Universitas Bumigora
+
+⭐ Kalau project ini bermanfaat, jangan lupa kasih bintang!
+
+</div>
